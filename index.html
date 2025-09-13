@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SimulaTube - 入力</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f9f9f9; margin: 0; padding: 0; }
+    header { background-color: #ff0000; color: white; padding: 10px 20px; font-size: 18px; }
+    .container { max-width: 900px; margin: 20px auto; padding: 20px; background: white; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    input, button { margin: 10px 0; padding: 8px; width: 100%; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+<header>SimulaTube</header>
+<div class="container">
+  <h2>チャンネル情報を入力</h2>
+  <label>チャンネル名</label>
+  <input type="text" id="channelName" placeholder="チャンネル名（日本語・英数字）" />
+  <label>登録者数 <small>（半角・数字、一人以上）</small></label>
+  <input type="number" id="subscribers" placeholder="登録者数（半角・数字）" min="1" />
+  <button onclick="goToNext()">完了</button>
+</div>
+<script>
+function goToNext() {
+  const channelName = document.getElementById('channelName').value;
+  const subscribers = document.getElementById('subscribers').value;
+  if (!channelName || !subscribers) {
+    alert('チャンネル名と登録者数を正しく入力してください。');
+    return;
+  }
+  const url = 'step2.html?channel=' + encodeURIComponent(channelName) + '&subs=' + encodeURIComponent(subscribers);
+  window.location.href = url;
+}
+</script>
+</body>
+</html>
